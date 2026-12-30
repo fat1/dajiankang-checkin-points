@@ -13,6 +13,16 @@
 
 演示环境里的门店、会员和订单都是脚本生成的虚构数据。账号为公共试用，请不要修改密码，也不要录入真实个人信息。
 
+## 界面截图
+
+| | |
+|---|---|
+| **登录**<br>![登录](docs/screenshots/login.png) | **数据看板**<br>![数据看板](docs/screenshots/dashboard.png) |
+| **签到记录**<br>![签到记录](docs/screenshots/checkins.png) | **兑换订单与核销**<br>![兑换订单与核销](docs/screenshots/orders.png) |
+| **数据报表**<br>![数据报表](docs/screenshots/reports.png) | **总部门店管理**<br>![总部门店管理](docs/screenshots/hq-stores.png) |
+
+截图中的数据均为演示脚本生成。
+
 ## 目录
 
 | 目录 | 内容 | 技术 |
