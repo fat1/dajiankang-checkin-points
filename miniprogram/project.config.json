@@ -1,0 +1,21 @@
+{
+  "description": "大健康多门店签到积分兑换系统 - 用户端小程序",
+  "compileType": "miniprogram",
+  "appid": "touristappid",
+  "projectname": "dajiankang-miniprogram",
+  "libVersion": "3.3.4",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "coverView": true,
+    "showShadowRootInWxmlPanel": true
+  },
+  "editorSetting": {
+    "tabIndent": "insertSpaces",
+    "tabSize": 2
+  },
+  "condition": {}
+}

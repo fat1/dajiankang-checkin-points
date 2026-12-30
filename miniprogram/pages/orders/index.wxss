@@ -1,0 +1,149 @@
+/* ---------- 状态标签 ---------- */
+.tabs {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  background-color: #FFFFFF;
+  box-shadow: 0 4rpx 16rpx rgba(31, 42, 55, 0.04);
+}
+
+.tabs__item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 24rpx;
+  font-size: 28rpx;
+  color: var(--color-text-secondary);
+}
+
+.tabs__line {
+  width: 48rpx;
+  height: 6rpx;
+  margin-top: 16rpx;
+  border-radius: 3rpx;
+  background-color: transparent;
+}
+
+.tabs__item--active {
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.tabs__item--active .tabs__line {
+  background-color: var(--color-primary);
+}
+
+/* ---------- 订单卡片 ---------- */
+.list {
+  padding: 24rpx 32rpx 0;
+}
+
+.order {
+  margin-bottom: 24rpx;
+  padding: 28rpx 32rpx 32rpx;
+}
+
+.order__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 24rpx;
+  border-bottom: 2rpx solid var(--color-border);
+}
+
+.order__store {
+  flex: 1;
+  min-width: 0;
+  margin-right: 20rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.tag {
+  flex-shrink: 0;
+  padding: 6rpx 20rpx;
+  border-radius: 24rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.tag--pending {
+  color: #B26A00;
+  background-color: #FFF6E5;
+}
+
+.tag--verified {
+  color: #178A56;
+  background-color: #E6F7EE;
+}
+
+.tag--void {
+  color: var(--color-text-secondary);
+  background-color: #EEF1F4;
+}
+
+.order__body {
+  display: flex;
+  margin-top: 24rpx;
+}
+
+.order__img {
+  flex-shrink: 0;
+  width: 144rpx;
+  height: 144rpx;
+  margin-right: 24rpx;
+  border-radius: 20rpx;
+  background-color: var(--color-primary-light);
+}
+
+.order__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.order__name {
+  margin-bottom: 8rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.order__meta {
+  font-size: 24rpx;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+
+.order__foot {
+  margin-top: 24rpx;
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+}
+
+/* 核销码 */
+.code {
+  margin-top: 24rpx;
+  padding: 24rpx;
+  border-radius: 20rpx;
+  border: 2rpx dashed rgba(18, 165, 148, 0.5);
+  background-color: var(--color-primary-light);
+  text-align: center;
+}
+
+.code__label {
+  font-size: 24rpx;
+  color: var(--color-primary-dark);
+}
+
+.code__value {
+  display: block;
+  margin-top: 8rpx;
+  font-family: "SF Mono", Menlo, Consolas, "Courier New", monospace;
+  font-size: 72rpx;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 6rpx;
+  color: var(--color-text);
+}

@@ -1,0 +1,38 @@
+<!-- 首屏骨架 -->
+<view wx:if="{{first}}">
+  <view wx:if="{{skeleton === 'grid'}}" class="sk-grid">
+    <view class="sk-card" wx:for="{{rows}}" wx:key="*this">
+      <view class="sk-block sk-card__img"></view>
+      <view class="sk-block sk-line sk-line--long"></view>
+      <view class="sk-block sk-line sk-line--short"></view>
+    </view>
+  </view>
+  <view wx:else>
+    <view class="sk-row" wx:for="{{rows}}" wx:key="*this">
+      <view class="sk-block sk-line sk-line--long"></view>
+      <view class="sk-block sk-line sk-line--mid"></view>
+      <view class="sk-block sk-line sk-line--short"></view>
+    </view>
+  </view>
+</view>
+
+<!-- 加载失败 -->
+<view wx:elif="{{error}}" class="state">
+  <text class="state__text">{{error}}</text>
+  <view class="state__retry" hover-class="state__retry--hover" bindtap="onRetry">重新加载</view>
+</view>
+
+<!-- 空状态 -->
+<view wx:elif="{{empty}}" class="state state--empty">
+  <image class="state__img" src="{{emptyIcon}}" mode="aspectFit" />
+  <text class="state__text">{{emptyText}}</text>
+</view>
+
+<!-- 底部提示 -->
+<view wx:elif="{{loading}}" class="footer">
+  <view class="footer__spinner"></view>
+  <text>加载中</text>
+</view>
+<view wx:elif="{{finished}}" class="footer">
+  <text>没有更多了</text>
+</view>

@@ -1,0 +1,31 @@
+<view class="list">
+  <view wx:if="{{items.length}}" class="summary">共成功签到 {{total}} 次</view>
+
+  <view wx:if="{{items.length}}" class="group card">
+    <view class="record" wx:for="{{items}}" wx:key="id">
+      <view class="record__icon-wrap">
+        <image class="record__icon" src="{{checkIcon}}" />
+      </view>
+      <view class="record__main">
+        <view class="record__store ellipsis">{{item.storeName}}</view>
+        <view class="record__time">{{item.createdAt}}</view>
+      </view>
+      <view class="record__points">
+        <text class="record__points-num">+{{item.points}}</text>
+        <text class="record__points-unit">积分</text>
+      </view>
+    </view>
+  </view>
+
+  <list-status
+    first="{{firstLoading}}"
+    loading="{{loading}}"
+    finished="{{finished}}"
+    empty="{{empty}}"
+    empty-text="还没有签到记录，到店签到即可获得积分"
+    error="{{loadError}}"
+    bind:retry="onRetry"
+  />
+</view>
+
+<view class="safe-bottom"></view>

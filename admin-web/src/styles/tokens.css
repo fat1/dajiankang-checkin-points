@@ -1,0 +1,77 @@
+/* 设计变量：全站颜色、圆角、阴影都从这里取，并覆盖 Element Plus 主题 */
+:root {
+  --c-primary: #12a594;
+  --c-primary-dark: #0b8577;
+  --c-primary-soft: #e8f7f4;
+  --c-text: #1f2a37;
+  --c-text-2: #6b7785;
+  --c-border: #e7ebf0;
+  --c-bg: #f5f7fa;
+  --c-card: #ffffff;
+  --c-success: #22b573;
+  --c-warning: #f5a524;
+  --c-danger: #e5484d;
+
+  --radius-card: 12px;
+  --radius-ctl: 8px;
+  --shadow-card: 0 4px 16px rgba(18, 38, 63, 0.06);
+
+  --gap: 20px;
+  --header-h: 60px;
+  --aside-w: 224px;
+  --aside-w-collapsed: 64px;
+
+  /* ---- Element Plus 主题覆盖 ---- */
+  --el-color-primary: var(--c-primary);
+  --el-color-primary-light-3: #59c0b4;
+  --el-color-primary-light-5: #89d2ca;
+  --el-color-primary-light-7: #b8e4df;
+  --el-color-primary-light-8: #d0edea;
+  --el-color-primary-light-9: var(--c-primary-soft);
+  --el-color-primary-dark-2: var(--c-primary-dark);
+
+  --el-color-success: var(--c-success);
+  --el-color-success-light-3: color-mix(in srgb, var(--c-success) 70%, #fff);
+  --el-color-success-light-5: color-mix(in srgb, var(--c-success) 50%, #fff);
+  --el-color-success-light-7: color-mix(in srgb, var(--c-success) 30%, #fff);
+  --el-color-success-light-8: color-mix(in srgb, var(--c-success) 20%, #fff);
+  --el-color-success-light-9: color-mix(in srgb, var(--c-success) 10%, #fff);
+  --el-color-success-dark-2: color-mix(in srgb, var(--c-success) 80%, #000);
+
+  --el-color-warning: var(--c-warning);
+  --el-color-warning-light-3: color-mix(in srgb, var(--c-warning) 70%, #fff);
+  --el-color-warning-light-5: color-mix(in srgb, var(--c-warning) 50%, #fff);
+  --el-color-warning-light-7: color-mix(in srgb, var(--c-warning) 30%, #fff);
+  --el-color-warning-light-8: color-mix(in srgb, var(--c-warning) 20%, #fff);
+  --el-color-warning-light-9: color-mix(in srgb, var(--c-warning) 10%, #fff);
+  --el-color-warning-dark-2: color-mix(in srgb, var(--c-warning) 80%, #000);
+
+  --el-color-danger: var(--c-danger);
+  --el-color-danger-light-3: color-mix(in srgb, var(--c-danger) 70%, #fff);
+  --el-color-danger-light-5: color-mix(in srgb, var(--c-danger) 50%, #fff);
+  --el-color-danger-light-7: color-mix(in srgb, var(--c-danger) 30%, #fff);
+  --el-color-danger-light-8: color-mix(in srgb, var(--c-danger) 20%, #fff);
+  --el-color-danger-light-9: color-mix(in srgb, var(--c-danger) 10%, #fff);
+  --el-color-danger-dark-2: color-mix(in srgb, var(--c-danger) 80%, #000);
+
+  --el-color-error: var(--c-danger);
+  --el-color-error-light-3: var(--el-color-danger-light-3);
+  --el-color-error-light-5: var(--el-color-danger-light-5);
+  --el-color-error-light-7: var(--el-color-danger-light-7);
+  --el-color-error-light-8: var(--el-color-danger-light-8);
+  --el-color-error-light-9: var(--el-color-danger-light-9);
+  --el-color-error-dark-2: var(--el-color-danger-dark-2);
+
+  --el-text-color-primary: var(--c-text);
+  --el-text-color-regular: #3b4654;
+  --el-text-color-secondary: var(--c-text-2);
+  --el-border-color: var(--c-border);
+  --el-border-color-light: var(--c-border);
+  --el-border-color-lighter: #eef1f5;
+  --el-bg-color-page: var(--c-bg);
+  --el-fill-color-light: #f5f7fa;
+  --el-border-radius-base: var(--radius-ctl);
+  --el-border-radius-small: 6px;
+  --el-box-shadow-light: var(--shadow-card);
+  --el-font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, 'Segoe UI', Arial, sans-serif;
+}

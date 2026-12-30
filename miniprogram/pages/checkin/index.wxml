@@ -1,0 +1,167 @@
+<view class="page">
+  <!-- 顶部：当前门店 -->
+  <view class="hero">
+    <view class="hero__switch" hover-class="tap-hover" bindtap="openPicker">
+      <image class="hero__pin" src="{{icons.pin}}" />
+      <text class="hero__name ellipsis">{{store ? store.name : (storesLoaded ? '暂无门店' : '正在加载门店')}}</text>
+      <image wx:if="{{storeList.length}}" class="hero__arrow" src="{{icons.chevronDown}}" />
+    </view>
+    <view wx:if="{{store && store.address}}" class="hero__address">{{store.address}}</view>
+    <view wx:if="{{store}}" class="hero__meta">
+      <view wx:if="{{locState === 'locating'}}" class="chip">正在定位</view>
+      <block wx:elif="{{locState === 'ok' && store.hasDistance}}">
+        <view class="chip">距您 {{store.distanceText}}</view>
+        <view wx:if="{{store.inRange}}" class="chip chip--ok">
+          <view class="chip__dot chip__dot--ok"></view>
+          <text>已在签到范围内</text>
+        </view>
+        <view wx:else class="chip chip--warn">
+          <view class="chip__dot chip__dot--warn"></view>
+          <text>不在签到范围（{{store.radius}} 米内可签到）</text>
+        </view>
+      </block>
+      <view wx:else class="chip">未获取到位置</view>
+      <view class="chip chip--link" hover-class="tap-hover" bindtap="openStoreMap">
+        <image class="chip__icon" src="{{icons.navigate}}" />
+        <text>查看位置</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 签到按钮 -->
+  <view class="panel card">
+    <view class="circle-wrap">
+      <view wx:if="{{btn.state === 'ready' && !submitting}}" class="circle-ring"></view>
+      <view
+        class="circle {{submitting ? 'circle--busy' : 'circle--' + btn.state}}"
+        hover-class="circle--hover"
+        hover-stay-time="120"
+        bindtap="onTapCheckin"
+      >
+        <block wx:if="{{submitting}}">
+          <view class="spinner spinner--white"></view>
+          <text class="circle__title">签到中</text>
+          <text class="circle__sub">正在核验位置</text>
+        </block>
+        <block wx:else>
+          <view wx:if="{{btn.state === 'locating'}}" class="spinner"></view>
+          <image wx:elif="{{btn.state === 'ready'}}" class="circle__icon" src="{{icons.checkWhite}}" />
+          <image wx:elif="{{btn.state === 'done'}}" class="circle__icon" src="{{icons.checkPrimary}}" />
+          <image wx:elif="{{btn.state === 'out' || btn.state === 'noloc'}}" class="circle__icon" src="{{icons.alertWarning}}" />
+          <image wx:else class="circle__icon" src="{{icons.alertGray}}" />
+          <text class="circle__title">{{btn.title}}</text>
+          <text class="circle__sub">{{btn.sub}}</text>
+        </block>
+      </view>
+    </view>
+    <view class="panel__hint">
+      <text wx:if="{{btn.state === 'ready'}}">您已到店，点击按钮完成签到</text>
+      <text wx:elif="{{btn.state === 'out'}}">到达门店 {{store.radius}} 米范围内即可签到</text>
+      <text wx:elif="{{btn.state === 'done'}}">今日已在本店完成签到</text>
+      <text wx:elif="{{btn.state === 'closed'}}">可点击上方门店名称切换其他门店</text>
+      <text wx:elif="{{btn.state === 'noloc'}}">需要获取位置后才能签到</text>
+      <text wx:elif="{{btn.state === 'locating'}}">正在获取您的位置，请稍候</text>
+      <text wx:else>暂无可签到的门店</text>
+    </view>
+  </view>
+
+  <!-- 门店加载失败 -->
+  <view wx:if="{{loadError && !store}}" class="guide card">
+    <view class="guide__head">
+      <image class="guide__icon" src="{{icons.alertDanger}}" />
+      <text class="guide__title">门店加载失败</text>
+    </view>
+    <view class="guide__desc">{{loadError}}</view>
+    <button class="btn btn--ghost guide__btn" hover-class="btn-hover" bindtap="retryLoad">重新加载</button>
+  </view>
+
+  <!-- 定位权限引导 -->
+  <view wx:if="{{locState === 'denied'}}" class="guide card">
+    <view class="guide__head">
+      <image class="guide__icon" src="{{icons.pinPrimary}}" />
+      <text class="guide__title">需要您的位置权限</text>
+    </view>
+    <view class="guide__desc">位置信息仅用于核验您是否在门店签到范围内，不会用于其他用途。请在设置中允许使用位置信息，返回后将自动重新定位。</view>
+    <button class="btn btn--primary guide__btn" hover-class="btn-hover" bindtap="openSetting">去开启位置权限</button>
+  </view>
+  <view wx:elif="{{locState === 'failed'}}" class="guide card">
+    <view class="guide__head">
+      <image class="guide__icon" src="{{icons.alertWarning}}" />
+      <text class="guide__title">暂时无法获取位置</text>
+    </view>
+    <view class="guide__desc">{{locMessage || '请确认手机已开启定位服务，并允许微信使用位置信息。'}}</view>
+    <button class="btn btn--ghost guide__btn" hover-class="btn-hover" bindtap="retryLocate">重新定位</button>
+  </view>
+
+  <!-- 本店数据 -->
+  <view class="stats">
+    <view class="stat card">
+      <view class="stat__icon-wrap">
+        <image class="stat__icon" src="{{icons.coin}}" />
+      </view>
+      <view class="stat__value">{{store ? store.points : 0}}</view>
+      <view class="stat__label">本店积分</view>
+    </view>
+    <view class="stat card">
+      <view class="stat__icon-wrap">
+        <image class="stat__icon" src="{{icons.clock}}" />
+      </view>
+      <view class="stat__value">{{store ? store.count : 0}}</view>
+      <view class="stat__label">本店累计签到（次）</view>
+    </view>
+  </view>
+
+  <view class="note">积分按门店独立累计，仅可在对应门店兑换礼品</view>
+
+  <view class="tab-spacer"></view>
+</view>
+
+<!-- 门店选择 -->
+<store-picker
+  show="{{pickerShow}}"
+  stores="{{storeList}}"
+  current-id="{{currentStoreId}}"
+  bind:select="onSelectStore"
+  bind:close="closePicker"
+/>
+
+<!-- 签到结果弹层 -->
+<view wx:if="{{result}}" class="modal" catchtouchmove="noop">
+  <view class="modal__mask"></view>
+  <view class="modal__card">
+    <block wx:if="{{result.success}}">
+      <view class="modal__badge modal__badge--ok">
+        <image class="modal__badge-icon" src="{{icons.checkWhite}}" />
+      </view>
+      <view class="modal__title">签到成功</view>
+      <view class="modal__points">
+        <text class="modal__plus">+</text>
+        <text class="modal__number">{{displayPoints}}</text>
+        <text class="modal__unit">积分</text>
+      </view>
+      <view class="modal__stats">
+        <view class="modal__stat">
+          <view class="modal__stat-value">{{result.count}}</view>
+          <view class="modal__stat-label">本店累计签到（次）</view>
+        </view>
+        <view class="modal__divider"></view>
+        <view class="modal__stat">
+          <view class="modal__stat-value">{{result.balance}}</view>
+          <view class="modal__stat-label">本店剩余积分</view>
+        </view>
+      </view>
+      <button class="btn btn--primary" hover-class="btn-hover" bindtap="closeResult">知道了</button>
+      <view class="modal__link" hover-class="tap-hover" bindtap="goMall">去兑换礼品</view>
+    </block>
+    <block wx:else>
+      <view class="modal__badge modal__badge--fail">
+        <image class="modal__badge-icon" src="{{icons.alertWarning}}" />
+      </view>
+      <view class="modal__title">{{result.title}}</view>
+      <view wx:if="{{result.desc}}" class="modal__desc">{{result.desc}}</view>
+      <view class="modal__guide">{{result.guide}}</view>
+      <button class="btn btn--primary" hover-class="btn-hover" bindtap="closeResult">知道了</button>
+      <view wx:if="{{result.showMap}}" class="modal__link" hover-class="tap-hover" bindtap="onResultMap">查看门店位置</view>
+    </block>
+  </view>
+</view>

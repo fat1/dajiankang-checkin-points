@@ -1,0 +1,64 @@
+<!-- 首次加载骨架 -->
+<view wx:if="{{loading && !gift}}" class="sk">
+  <view class="sk__img"></view>
+  <view class="sk__line sk__line--long"></view>
+  <view class="sk__line sk__line--short"></view>
+</view>
+
+<!-- 加载失败 -->
+<view wx:elif="{{!gift}}" class="fail">
+  <list-status error="{{loadError || '礼品不存在'}}" bind:retry="load" />
+</view>
+
+<view wx:else class="page">
+  <image class="cover" src="{{gift.image}}" mode="aspectFill" binderror="onImageError" />
+
+  <view class="info card">
+    <view class="info__name">{{gift.name}}</view>
+    <view class="info__row">
+      <view class="info__cost">
+        <text class="info__cost-num">{{gift.cost}}</text>
+        <text class="info__cost-unit">积分</text>
+      </view>
+      <view class="info__stock {{gift.stock > 0 ? '' : 'info__stock--none'}}">
+        {{gift.stock > 0 ? '剩余库存 ' + gift.stock : '已兑完'}}
+      </view>
+    </view>
+  </view>
+
+  <view class="section card">
+    <view class="section__title">兑换门店</view>
+    <view class="shop">
+      <view class="shop__icon-wrap">
+        <image class="shop__icon" src="{{icons.store}}" />
+      </view>
+      <view class="shop__main">
+        <view class="shop__name">{{gift.storeName}}</view>
+        <view wx:if="{{gift.storeAddress}}" class="shop__address">{{gift.storeAddress}}</view>
+      </view>
+    </view>
+    <view class="section__tip">仅可使用本门店积分兑换，兑换后请到该门店出示核销码领取</view>
+  </view>
+
+  <view class="section card">
+    <view class="section__title">礼品简介</view>
+    <text class="section__desc" user-select>{{gift.description || '暂无简介'}}</text>
+  </view>
+
+  <view class="bar-spacer"></view>
+
+  <!-- 底部固定兑换栏 -->
+  <view class="bar">
+    <view class="bar__points">
+      <view class="bar__label">我在本店的积分</view>
+      <view class="bar__value">{{gift.myPoints}}</view>
+    </view>
+    <button
+      class="btn btn--primary bar__btn {{btnDisabled ? 'btn--disabled' : ''}}"
+      hover-class="btn-hover"
+      loading="{{submitting}}"
+      disabled="{{btnDisabled || submitting}}"
+      bindtap="onRedeem"
+    >{{submitting ? '兑换中' : btnText}}</button>
+  </view>
+</view>

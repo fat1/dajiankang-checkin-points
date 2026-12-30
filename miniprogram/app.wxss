@@ -1,0 +1,121 @@
+/* 全局设计变量与公共样式 */
+page {
+  --color-primary: #12A594;
+  --color-primary-dark: #0B8577;
+  --color-primary-light: #E8F7F4;
+  --color-text: #1F2A37;
+  --color-text-secondary: #6B7785;
+  --color-border: #E7EBF0;
+  --color-bg: #F5F7FA;
+  --color-success: #22B573;
+  --color-warning: #F5A524;
+  --color-danger: #E5484D;
+  --color-card: #FFFFFF;
+  --radius-card: 24rpx;
+  --shadow-card: 0 8rpx 32rpx rgba(31, 42, 55, 0.06);
+  --page-gap: 32rpx;
+  /* 自定义标签栏高度（不含安全区） */
+  --tabbar-height: 104rpx;
+
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-size: 28rpx;
+  line-height: 1.5;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+}
+
+view,
+text,
+image,
+button,
+input,
+scroll-view {
+  box-sizing: border-box;
+}
+
+/* 卡片 */
+.card {
+  background-color: var(--color-card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+/* 按钮：统一重置原生 button 样式 */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 96rpx;
+  margin: 0;
+  padding: 0 32rpx;
+  border-radius: 48rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.btn::after {
+  border: none;
+}
+
+.btn--primary {
+  background: linear-gradient(135deg, #16B8A5 0%, #0B8577 100%) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 12rpx 28rpx rgba(18, 165, 148, 0.28);
+}
+
+.btn--ghost {
+  background-color: var(--color-primary-light) !important;
+  color: var(--color-primary-dark) !important;
+}
+
+.btn--plain {
+  background-color: #F0F2F5 !important;
+  color: var(--color-text-secondary) !important;
+}
+
+.btn--disabled,
+.btn[disabled] {
+  background: #E7EBF0 !important;
+  color: #9AA5B1 !important;
+  box-shadow: none;
+}
+
+.btn-hover {
+  opacity: 0.85;
+}
+
+/* 文字辅助类 */
+.text-secondary {
+  color: var(--color-text-secondary);
+}
+
+.text-primary {
+  color: var(--color-primary);
+}
+
+.ellipsis {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* 标签页底部为自定义标签栏预留空间（含安全区） */
+.tab-spacer {
+  height: calc(var(--tabbar-height) + 48rpx);
+  height: calc(var(--tabbar-height) + 48rpx + constant(safe-area-inset-bottom));
+  height: calc(var(--tabbar-height) + 48rpx + env(safe-area-inset-bottom));
+}
+
+/* 普通页面底部安全区 */
+.safe-bottom {
+  height: 32rpx;
+  height: calc(32rpx + constant(safe-area-inset-bottom));
+  height: calc(32rpx + env(safe-area-inset-bottom));
+}
+
+/* 点击态 */
+.tap-hover {
+  opacity: 0.7;
+}

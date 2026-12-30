@@ -1,0 +1,135 @@
+/* ---------- 门店筛选 ---------- */
+.filter {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: #FFFFFF;
+  box-shadow: 0 4rpx 16rpx rgba(31, 42, 55, 0.04);
+}
+
+.filter__scroll {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.filter__inner {
+  display: inline-flex;
+  padding: 20rpx 32rpx;
+}
+
+.filter__chip {
+  flex-shrink: 0;
+  margin-right: 16rpx;
+  padding: 12rpx 32rpx;
+  border-radius: 32rpx;
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+  background-color: var(--color-bg);
+}
+
+.filter__chip--active {
+  font-weight: 600;
+  color: #FFFFFF;
+  background-color: var(--color-primary);
+}
+
+/* ---------- 明细 ---------- */
+.list {
+  padding: 24rpx 32rpx 0;
+}
+
+.group {
+  padding: 0 32rpx;
+}
+
+.entry {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 0;
+  border-bottom: 2rpx solid var(--color-border);
+}
+
+.entry:last-child {
+  border-bottom: none;
+}
+
+.entry__main {
+  flex: 1;
+  min-width: 0;
+  margin-right: 24rpx;
+}
+
+.entry__title {
+  display: flex;
+  align-items: center;
+}
+
+.entry__type {
+  flex-shrink: 0;
+  margin-right: 16rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 12rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  background-color: var(--color-primary-light);
+}
+
+.entry__type--redeem {
+  color: #B26A00;
+  background-color: #FFF6E5;
+}
+
+.entry__type--refund {
+  color: #2B6CB0;
+  background-color: #EAF2FB;
+}
+
+.entry__type--expire {
+  color: var(--color-text-secondary);
+  background-color: #EEF1F4;
+}
+
+.entry__store {
+  flex: 1;
+  min-width: 0;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.entry__remark {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+}
+
+.entry__time {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #9AA5B1;
+}
+
+.entry__side {
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.entry__delta {
+  font-size: 40rpx;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.entry__delta--plus {
+  color: var(--color-success);
+}
+
+.entry__delta--minus {
+  color: var(--color-danger);
+}
+
+.entry__balance {
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  color: var(--color-text-secondary);
+}

@@ -1,0 +1,164 @@
+.state {
+  padding-top: 160rpx;
+}
+
+/* ---------- 头像 ---------- */
+.avatar-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 64rpx 0 48rpx;
+}
+
+.avatar-btn {
+  position: relative;
+  width: 192rpx;
+  height: 192rpx;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  background-color: transparent !important;
+  line-height: 1;
+  overflow: visible;
+}
+
+.avatar-btn::after {
+  border: none;
+}
+
+.avatar {
+  width: 192rpx;
+  height: 192rpx;
+  border-radius: 50%;
+  border: 6rpx solid #FFFFFF;
+  background-color: var(--color-primary-light);
+  box-shadow: var(--shadow-card);
+}
+
+.avatar-badge {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  border: 4rpx solid #FFFFFF;
+  background-color: var(--color-primary);
+}
+
+.avatar-badge__icon {
+  width: 32rpx;
+  height: 32rpx;
+}
+
+.avatar-mask {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 192rpx;
+  height: 192rpx;
+  border-radius: 50%;
+  background-color: rgba(31, 42, 55, 0.45);
+}
+
+.avatar-spinner {
+  width: 48rpx;
+  height: 48rpx;
+  border: 6rpx solid rgba(255, 255, 255, 0.35);
+  border-top-color: #FFFFFF;
+  border-radius: 50%;
+  animation: avatar-spin 0.8s linear infinite;
+}
+
+@keyframes avatar-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.avatar-tip {
+  margin-top: 20rpx;
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+}
+
+/* ---------- 表单 ---------- */
+.fields {
+  margin: 0 32rpx;
+  padding: 0 32rpx;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  min-height: 112rpx;
+}
+
+.field--border {
+  border-top: 2rpx solid var(--color-border);
+}
+
+.field__label {
+  flex-shrink: 0;
+  width: 140rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.field__input {
+  flex: 1;
+  height: 112rpx;
+  font-size: 30rpx;
+  color: var(--color-text);
+}
+
+.field__placeholder {
+  color: #B9C3CE;
+}
+
+.field__value {
+  flex: 1;
+  font-size: 30rpx;
+}
+
+.field__value--empty {
+  color: #B9C3CE;
+}
+
+.phone-btn {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: 64rpx;
+  margin: 0;
+  padding: 0 28rpx;
+  border-radius: 32rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-primary-dark) !important;
+  background-color: var(--color-primary-light) !important;
+}
+
+.phone-btn::after {
+  border: none;
+}
+
+.tip {
+  margin: 24rpx 48rpx 0;
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+}
+
+.submit {
+  margin: 64rpx 32rpx 0;
+  padding-bottom: calc(32rpx + constant(safe-area-inset-bottom));
+  padding-bottom: calc(32rpx + env(safe-area-inset-bottom));
+}

@@ -1,0 +1,75 @@
+.list {
+  padding: 24rpx 32rpx 0;
+}
+
+.summary {
+  padding: 8rpx 8rpx 20rpx;
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+}
+
+.group {
+  padding: 0 32rpx;
+}
+
+.record {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 0;
+  border-bottom: 2rpx solid var(--color-border);
+}
+
+.record:last-child {
+  border-bottom: none;
+}
+
+.record__icon-wrap {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  background-color: var(--color-primary-light);
+}
+
+.record__icon {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+.record__main {
+  flex: 1;
+  min-width: 0;
+  margin: 0 24rpx;
+}
+
+.record__store {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.record__time {
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+}
+
+.record__points {
+  flex-shrink: 0;
+  display: flex;
+  align-items: baseline;
+  color: var(--color-success);
+}
+
+.record__points-num {
+  font-size: 40rpx;
+  font-weight: 800;
+}
+
+.record__points-unit {
+  margin-left: 6rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+}

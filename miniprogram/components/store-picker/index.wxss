@@ -1,0 +1,143 @@
+.picker {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 1000;
+}
+
+.picker__mask {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background-color: rgba(15, 23, 32, 0.5);
+  animation: picker-fade 0.2s ease-out;
+}
+
+.picker__sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0 32rpx;
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+  background-color: #FFFFFF;
+  border-radius: 32rpx 32rpx 0 0;
+  animation: picker-up 0.25s ease-out;
+}
+
+@keyframes picker-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes picker-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.picker__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 36rpx 0 8rpx;
+}
+
+.picker__title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #1F2A37;
+}
+
+.picker__close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64rpx;
+  height: 64rpx;
+  margin-right: -12rpx;
+}
+
+.picker__close-icon {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+.picker__tip {
+  padding-bottom: 20rpx;
+  font-size: 24rpx;
+  color: #6B7785;
+}
+
+.picker__list {
+  max-height: 60vh;
+  padding-bottom: 24rpx;
+}
+
+.picker__item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+  padding: 28rpx;
+  border: 2rpx solid #E7EBF0;
+  border-radius: 24rpx;
+}
+
+.picker__item--active {
+  border-color: #12A594;
+  background-color: #E8F7F4;
+}
+
+.picker__item--hover {
+  opacity: 0.75;
+}
+
+.picker__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.picker__name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1F2A37;
+}
+
+.picker__address {
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  color: #6B7785;
+}
+
+.picker__meta {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 12rpx;
+}
+
+.picker__tag {
+  margin-right: 12rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  color: #0B8577;
+  background-color: rgba(18, 165, 148, 0.1);
+}
+
+.picker__check {
+  flex-shrink: 0;
+  width: 44rpx;
+  height: 44rpx;
+  margin-left: 16rpx;
+}
+
+.picker__empty {
+  padding: 80rpx 0;
+  text-align: center;
+  font-size: 28rpx;
+  color: #6B7785;
+}

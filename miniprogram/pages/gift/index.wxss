@@ -1,0 +1,198 @@
+.page {
+  min-height: 100vh;
+}
+
+.cover {
+  display: block;
+  width: 750rpx;
+  height: 750rpx;
+  background-color: var(--color-primary-light);
+}
+
+/* ---------- 基本信息 ---------- */
+.info {
+  position: relative;
+  margin: -48rpx 32rpx 0;
+  padding: 36rpx 32rpx;
+}
+
+.info__name {
+  font-size: 38rpx;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.info__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 20rpx;
+}
+
+.info__cost {
+  display: flex;
+  align-items: baseline;
+  color: var(--color-primary);
+}
+
+.info__cost-num {
+  font-size: 64rpx;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.info__cost-unit {
+  margin-left: 8rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.info__stock {
+  padding: 6rpx 20rpx;
+  border-radius: 24rpx;
+  font-size: 24rpx;
+  color: var(--color-primary-dark);
+  background-color: var(--color-primary-light);
+}
+
+.info__stock--none {
+  color: var(--color-text-secondary);
+  background-color: #EEF1F4;
+}
+
+/* ---------- 分区 ---------- */
+.section {
+  margin: 24rpx 32rpx 0;
+  padding: 32rpx;
+}
+
+.section__title {
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.section__desc {
+  display: block;
+  margin-top: 16rpx;
+  font-size: 28rpx;
+  line-height: 1.8;
+  color: var(--color-text-secondary);
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.section__tip {
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 2rpx solid var(--color-border);
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+}
+
+.shop {
+  display: flex;
+  align-items: center;
+  margin-top: 20rpx;
+}
+
+.shop__icon-wrap {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80rpx;
+  height: 80rpx;
+  margin-right: 20rpx;
+  border-radius: 20rpx;
+  background-color: var(--color-primary-light);
+}
+
+.shop__icon {
+  width: 44rpx;
+  height: 44rpx;
+}
+
+.shop__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.shop__name {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.shop__address {
+  margin-top: 4rpx;
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+}
+
+/* ---------- 底部兑换栏 ---------- */
+.bar-spacer {
+  height: 180rpx;
+  height: calc(180rpx + constant(safe-area-inset-bottom));
+  height: calc(180rpx + env(safe-area-inset-bottom));
+}
+
+.bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  padding: 20rpx 32rpx;
+  padding-bottom: calc(20rpx + constant(safe-area-inset-bottom));
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  background-color: #FFFFFF;
+  box-shadow: 0 -4rpx 24rpx rgba(31, 42, 55, 0.06);
+}
+
+.bar__points {
+  flex-shrink: 0;
+  margin-right: 32rpx;
+}
+
+.bar__label {
+  font-size: 22rpx;
+  color: var(--color-text-secondary);
+}
+
+.bar__value {
+  font-size: 40rpx;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.bar__btn {
+  flex: 1;
+  width: auto;
+}
+
+/* ---------- 骨架 / 失败 ---------- */
+.sk__img {
+  width: 750rpx;
+  height: 750rpx;
+  background-color: #EDF0F4;
+}
+
+.sk__line {
+  height: 40rpx;
+  margin: 32rpx 32rpx 0;
+  border-radius: 12rpx;
+  background-color: #EDF0F4;
+}
+
+.sk__line--long {
+  width: 60%;
+}
+
+.sk__line--short {
+  width: 30%;
+}
+
+.fail {
+  padding-top: 120rpx;
+}

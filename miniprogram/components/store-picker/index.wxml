@@ -1,0 +1,33 @@
+<view wx:if="{{show}}" class="picker" catchtouchmove="noop">
+  <view class="picker__mask" bindtap="onClose"></view>
+  <view class="picker__sheet">
+    <view class="picker__head">
+      <text class="picker__title">选择门店</text>
+      <view class="picker__close" bindtap="onClose">
+        <image class="picker__close-icon" src="{{closeIcon}}" />
+      </view>
+    </view>
+    <view class="picker__tip">积分按门店独立累计，仅可兑换对应门店的礼品</view>
+    <scroll-view class="picker__list" scroll-y>
+      <view
+        class="picker__item {{item.id === currentId ? 'picker__item--active' : ''}}"
+        wx:for="{{stores}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        hover-class="picker__item--hover"
+        bindtap="onSelect"
+      >
+        <view class="picker__main">
+          <view class="picker__name">{{item.name}}</view>
+          <view class="picker__address" wx:if="{{item.address}}">{{item.address}}</view>
+          <view class="picker__meta">
+            <text wx:if="{{item.distanceText}}" class="picker__tag">距您 {{item.distanceText}}</text>
+            <text class="picker__tag">我的积分 {{item.points}}</text>
+          </view>
+        </view>
+        <image wx:if="{{item.id === currentId}}" class="picker__check" src="{{checkIcon}}" />
+      </view>
+      <view wx:if="{{!stores.length}}" class="picker__empty">暂无可用门店</view>
+    </scroll-view>
+  </view>
+</view>

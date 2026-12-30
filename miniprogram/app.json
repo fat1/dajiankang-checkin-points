@@ -1,0 +1,52 @@
+{
+  "pages": [
+    "pages/checkin/index",
+    "pages/mall/index",
+    "pages/mine/index",
+    "pages/gift/index",
+    "pages/orders/index",
+    "pages/ledger/index",
+    "pages/checkins/index",
+    "pages/profile/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "到店签到",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F5F7FA",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#6B7785",
+    "selectedColor": "#12A594",
+    "backgroundColor": "#FFFFFF",
+    "list": [
+      {
+        "pagePath": "pages/checkin/index",
+        "text": "签到"
+      },
+      {
+        "pagePath": "pages/mall/index",
+        "text": "商城"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "usingComponents": {
+    "list-status": "/components/list-status/index",
+    "store-picker": "/components/store-picker/index"
+  },
+  "requiredPrivateInfos": [
+    "getLocation"
+  ],
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于核验您是否在门店签到范围内"
+    }
+  },
+  "sitemapLocation": "sitemap.json"
+}

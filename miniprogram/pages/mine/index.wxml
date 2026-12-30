@@ -1,0 +1,93 @@
+<view class="page">
+  <!-- 头部：头像昵称 -->
+  <view class="head">
+    <view class="user" hover-class="tap-hover" bindtap="goProfile">
+      <image class="user__avatar" src="{{avatar}}" mode="aspectFill" binderror="onAvatarError" />
+      <view class="user__main">
+        <view class="user__name ellipsis">{{nickname || (loaded ? '点击完善资料' : '加载中')}}</view>
+        <view class="user__tip">{{nickname || !loaded ? '欢迎回来，记得到店签到' : '设置头像和昵称，方便门店识别'}}</view>
+      </view>
+      <image class="user__arrow" src="{{icons.chevronWhite}}" />
+    </view>
+  </view>
+
+  <!-- 汇总 -->
+  <view class="summary card">
+    <view class="summary__item">
+      <view class="summary__value">{{totalCheckins}}</view>
+      <view class="summary__label">总签到次数</view>
+    </view>
+    <view class="summary__divider"></view>
+    <view class="summary__item">
+      <view class="summary__value text-primary">{{totalPoints}}</view>
+      <view class="summary__label">各门店积分合计</view>
+    </view>
+  </view>
+
+  <!-- 各门店积分账户 -->
+  <view class="block">
+    <view class="block__head">
+      <text class="block__title">门店积分账户</text>
+      <text class="block__sub">积分按门店独立</text>
+    </view>
+
+    <block wx:if="{{accounts.length}}">
+      <view
+        class="account card"
+        wx:for="{{accounts}}"
+        wx:key="storeId"
+        data-id="{{item.storeId}}"
+        hover-class="tap-hover"
+        bindtap="openAccount"
+      >
+        <view class="account__icon-wrap">
+          <image class="account__icon" src="{{icons.store}}" />
+        </view>
+        <view class="account__main">
+          <view class="account__name ellipsis">{{item.storeName}}</view>
+          <view class="account__meta">签到 {{item.count}} 次 · 最近 {{item.lastText}}</view>
+        </view>
+        <view class="account__points">
+          <view class="account__points-num">{{item.points}}</view>
+          <view class="account__points-unit">积分</view>
+        </view>
+      </view>
+    </block>
+    <view wx:elif="{{loading}}" class="account card account--sk">
+      <view class="sk sk--icon"></view>
+      <view class="account__main">
+        <view class="sk sk--long"></view>
+        <view class="sk sk--short"></view>
+      </view>
+    </view>
+    <view wx:elif="{{loadError}}" class="hint card">
+      <view class="hint__text">{{loadError}}</view>
+      <view class="hint__btn" hover-class="tap-hover" bindtap="load">重新加载</view>
+    </view>
+    <view wx:else class="hint card">
+      <view class="hint__text">还没有门店积分账户，到店完成首次签到后自动开通</view>
+      <view class="hint__btn" hover-class="tap-hover" bindtap="goCheckin">去签到</view>
+    </view>
+  </view>
+
+  <!-- 功能入口 -->
+  <view class="menu card">
+    <view
+      class="menu__item"
+      wx:for="{{menus}}"
+      wx:key="key"
+      data-url="{{item.url}}"
+      hover-class="menu__item--hover"
+      bindtap="openMenu"
+    >
+      <view class="menu__icon-wrap">
+        <image class="menu__icon" src="{{item.icon}}" />
+      </view>
+      <text class="menu__text">{{item.text}}</text>
+      <text wx:if="{{item.key === 'profile' && !nickname && loaded}}" class="menu__badge">待完善</text>
+      <image class="menu__arrow" src="{{icons.chevron}}" />
+    </view>
+  </view>
+
+  <view class="tab-spacer"></view>
+</view>

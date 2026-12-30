@@ -1,0 +1,484 @@
+.page {
+  min-height: 100vh;
+}
+
+/* ---------- 顶部门店信息 ---------- */
+.hero {
+  padding: 24rpx 40rpx 180rpx;
+  background: linear-gradient(180deg, #12A594 0%, #0B8577 100%);
+  border-radius: 0 0 48rpx 48rpx;
+  color: #FFFFFF;
+}
+
+.hero__switch {
+  display: flex;
+  align-items: center;
+}
+
+.hero__pin {
+  flex-shrink: 0;
+  width: 44rpx;
+  height: 44rpx;
+  margin-right: 12rpx;
+}
+
+.hero__name {
+  max-width: 520rpx;
+  font-size: 40rpx;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.hero__arrow {
+  flex-shrink: 0;
+  width: 36rpx;
+  height: 36rpx;
+  margin-left: 8rpx;
+}
+
+.hero__address {
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 20rpx;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  margin: 0 12rpx 12rpx 0;
+  padding: 8rpx 20rpx;
+  border-radius: 28rpx;
+  font-size: 24rpx;
+  line-height: 1.4;
+  color: #FFFFFF;
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+.chip--ok {
+  background-color: rgba(255, 255, 255, 0.95);
+  color: var(--color-primary-dark);
+  font-weight: 600;
+}
+
+.chip--warn {
+  background-color: rgba(255, 255, 255, 0.95);
+  color: #B26A00;
+  font-weight: 600;
+}
+
+.chip__dot {
+  width: 12rpx;
+  height: 12rpx;
+  margin-right: 10rpx;
+  border-radius: 50%;
+}
+
+.chip__dot--ok {
+  background-color: var(--color-success);
+}
+
+.chip__dot--warn {
+  background-color: var(--color-warning);
+}
+
+.chip__icon {
+  width: 26rpx;
+  height: 26rpx;
+  margin-right: 8rpx;
+}
+
+/* ---------- 签到面板 ---------- */
+.panel {
+  margin: -140rpx 32rpx 0;
+  padding: 56rpx 32rpx 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.circle-wrap {
+  position: relative;
+  width: 360rpx;
+  height: 360rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 可签到时的呼吸光环 */
+.circle-ring {
+  position: absolute;
+  left: 20rpx;
+  top: 20rpx;
+  width: 320rpx;
+  height: 320rpx;
+  border-radius: 50%;
+  background-color: rgba(18, 165, 148, 0.28);
+  animation: ring-pulse 1.8s ease-out infinite;
+}
+
+@keyframes ring-pulse {
+  0% { transform: scale(1); opacity: 0.9; }
+  100% { transform: scale(1.14); opacity: 0; }
+}
+
+.circle {
+  position: relative;
+  width: 320rpx;
+  height: 320rpx;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease;
+}
+
+.circle--hover {
+  transform: scale(0.96);
+}
+
+.circle__icon {
+  width: 72rpx;
+  height: 72rpx;
+}
+
+.circle__title {
+  margin-top: 12rpx;
+  font-size: 40rpx;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.circle__sub {
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  line-height: 1.4;
+}
+
+/* 可签到 */
+.circle--ready,
+.circle--busy {
+  background: linear-gradient(145deg, #1CC4AF 0%, #0B8577 100%);
+  box-shadow: 0 20rpx 48rpx rgba(18, 165, 148, 0.38);
+  color: #FFFFFF;
+}
+
+.circle--ready .circle__sub,
+.circle--busy .circle__sub {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* 今日已签到 */
+.circle--done {
+  background-color: var(--color-primary-light);
+  border: 4rpx solid rgba(18, 165, 148, 0.35);
+  color: var(--color-primary-dark);
+}
+
+.circle--done .circle__sub {
+  color: var(--color-primary);
+}
+
+/* 不在范围内 / 无法定位 */
+.circle--out,
+.circle--noloc {
+  background-color: #FFF6E5;
+  border: 4rpx solid rgba(245, 165, 36, 0.4);
+  color: #B26A00;
+}
+
+.circle--out .circle__sub,
+.circle--noloc .circle__sub {
+  color: #C98A1B;
+}
+
+/* 签到已关闭 / 暂无门店 */
+.circle--closed,
+.circle--nostore {
+  background-color: #F0F2F5;
+  border: 4rpx solid var(--color-border);
+  color: #9AA5B1;
+}
+
+/* 定位中 */
+.circle--locating {
+  background-color: var(--color-primary-light);
+  border: 4rpx dashed rgba(18, 165, 148, 0.45);
+  color: var(--color-primary-dark);
+}
+
+.circle--locating .circle__sub {
+  color: var(--color-text-secondary);
+}
+
+.spinner {
+  width: 64rpx;
+  height: 64rpx;
+  border: 6rpx solid rgba(18, 165, 148, 0.2);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.spinner--white {
+  border-color: rgba(255, 255, 255, 0.3);
+  border-top-color: #FFFFFF;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.panel__hint {
+  margin-top: 28rpx;
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+/* ---------- 引导卡片 ---------- */
+.guide {
+  margin: 24rpx 32rpx 0;
+  padding: 32rpx;
+}
+
+.guide__head {
+  display: flex;
+  align-items: center;
+}
+
+.guide__icon {
+  width: 44rpx;
+  height: 44rpx;
+  margin-right: 12rpx;
+}
+
+.guide__title {
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.guide__desc {
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+
+.guide__btn {
+  margin-top: 28rpx;
+  height: 88rpx;
+  font-size: 30rpx;
+}
+
+/* ---------- 本店数据 ---------- */
+.stats {
+  display: flex;
+  justify-content: space-between;
+  margin: 24rpx 32rpx 0;
+}
+
+.stat {
+  width: 331rpx;
+  padding: 32rpx;
+}
+
+.stat__icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 20rpx;
+  background-color: var(--color-primary-light);
+}
+
+.stat__icon {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+.stat__value {
+  margin-top: 20rpx;
+  font-size: 56rpx;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.stat__label {
+  margin-top: 4rpx;
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+}
+
+.note {
+  margin-top: 32rpx;
+  font-size: 24rpx;
+  color: #9AA5B1;
+  text-align: center;
+}
+
+/* ---------- 结果弹层 ---------- */
+.modal {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal__mask {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background-color: rgba(15, 23, 32, 0.55);
+  animation: modal-fade 0.2s ease-out;
+}
+
+.modal__card {
+  position: relative;
+  width: 600rpx;
+  padding: 0 48rpx 40rpx;
+  background-color: #FFFFFF;
+  border-radius: 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: modal-pop 0.28s ease-out;
+}
+
+@keyframes modal-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modal-pop {
+  0% { transform: scale(0.85); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.modal__badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 128rpx;
+  height: 128rpx;
+  margin-top: -64rpx;
+  border-radius: 50%;
+  border: 8rpx solid #FFFFFF;
+}
+
+.modal__badge--ok {
+  background: linear-gradient(145deg, #1CC4AF 0%, #0B8577 100%);
+}
+
+.modal__badge--fail {
+  background-color: #FFF6E5;
+}
+
+.modal__badge-icon {
+  width: 64rpx;
+  height: 64rpx;
+}
+
+.modal__title {
+  margin-top: 20rpx;
+  font-size: 38rpx;
+  font-weight: 700;
+  text-align: center;
+}
+
+.modal__points {
+  display: flex;
+  align-items: baseline;
+  margin-top: 16rpx;
+  color: var(--color-primary);
+}
+
+.modal__plus {
+  font-size: 56rpx;
+  font-weight: 700;
+}
+
+.modal__number {
+  font-size: 112rpx;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.modal__unit {
+  margin-left: 8rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.modal__stats {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: 24rpx 0 36rpx;
+  padding: 24rpx 0;
+  border-radius: 24rpx;
+  background-color: var(--color-bg);
+}
+
+.modal__stat {
+  flex: 1;
+  text-align: center;
+}
+
+.modal__stat-value {
+  font-size: 40rpx;
+  font-weight: 700;
+}
+
+.modal__stat-label {
+  font-size: 22rpx;
+  color: var(--color-text-secondary);
+}
+
+.modal__divider {
+  width: 2rpx;
+  height: 56rpx;
+  background-color: var(--color-border);
+}
+
+.modal__desc {
+  margin-top: 20rpx;
+  padding: 20rpx 28rpx;
+  width: 100%;
+  border-radius: 20rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  text-align: center;
+  color: #B26A00;
+  background-color: #FFF6E5;
+}
+
+.modal__guide {
+  margin: 20rpx 0 40rpx;
+  font-size: 28rpx;
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+.modal__link {
+  margin-top: 28rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--color-primary);
+}

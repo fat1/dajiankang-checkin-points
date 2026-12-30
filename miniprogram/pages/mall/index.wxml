@@ -1,0 +1,75 @@
+<view class="page">
+  <!-- 顶部：门店切换与本店积分 -->
+  <view class="head">
+    <view class="head__switch" hover-class="tap-hover" bindtap="openPicker">
+      <image class="head__icon" src="{{icons.store}}" />
+      <text class="head__name ellipsis">{{store ? store.name : '暂无门店'}}</text>
+      <image wx:if="{{storeList.length}}" class="head__arrow" src="{{icons.chevronDown}}" />
+    </view>
+    <view class="balance">
+      <view class="balance__label">本店可用积分</view>
+      <view class="balance__value">{{myPoints}}</view>
+      <view class="balance__tip">积分按门店独立，仅可兑换本店礼品</view>
+    </view>
+  </view>
+
+  <view class="body">
+    <view class="section-title">本店礼品</view>
+
+    <!-- 礼品双列卡片 -->
+    <view wx:if="{{gifts.length}}" class="grid">
+      <view
+        class="gift card"
+        wx:for="{{gifts}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        hover-class="tap-hover"
+        bindtap="openGift"
+      >
+        <view class="gift__img-wrap">
+          <image
+            class="gift__img"
+            src="{{item.image}}"
+            mode="aspectFill"
+            lazy-load
+            data-index="{{index}}"
+            binderror="onImageError"
+          />
+          <view wx:if="{{item.soldOut}}" class="gift__sold">已兑完</view>
+        </view>
+        <view class="gift__body">
+          <view class="gift__name">{{item.name}}</view>
+          <view class="gift__row">
+            <view class="gift__cost">
+              <text class="gift__cost-num">{{item.cost}}</text>
+              <text class="gift__cost-unit">积分</text>
+            </view>
+            <text class="gift__stock">剩余 {{item.stock}}</text>
+          </view>
+          <view class="gift__btn {{item.disabled ? 'gift__btn--disabled' : ''}}">{{item.btnText}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 骨架 / 失败 / 空状态 -->
+    <list-status
+      wx:else
+      first="{{loading && !loadError}}"
+      skeleton="grid"
+      error="{{loadError}}"
+      empty="{{loaded && !gifts.length}}"
+      empty-text="{{store ? '本店暂无可兑换的礼品' : '暂无可用门店'}}"
+      bind:retry="onRetry"
+    />
+  </view>
+
+  <view class="tab-spacer"></view>
+</view>
+
+<store-picker
+  show="{{pickerShow}}"
+  stores="{{storeList}}"
+  current-id="{{currentStoreId}}"
+  bind:select="onSelectStore"
+  bind:close="closePicker"
+/>
